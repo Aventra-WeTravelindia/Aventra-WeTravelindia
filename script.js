@@ -32,12 +32,70 @@ async function send(form,msg,extra={}){
  }catch(err){msg.textContent=err.message||"Please try again.";msg.classList.add("error");}
  finally{btn.disabled=false;btn.innerHTML=original;}
 }
-$("#quickForm").addEventListener("submit",e=>{e.preventDefault();send(e.currentTarget,$("#quickMessage"));});
-$("#customForm").addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget).entries());send(e.currentTarget,$("#customMessage"),{type:"Custom itinerary",package:d.destination||"Custom itinerary"});});
+// Submit customer enquiries directly to Netlify Forms
 
-// Replace with WhatsApp number: country code + number, digits only.
-const WHATSAPP_NUMBER="91XXXXXXXXXX";
-$("#whatsappLink").href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Aventra! I would like to plan a trip.")}`;
+async function submitNetlifyForm(form, messageElement) {
+    const button = form.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    messageElement.textContent = "";
+    messageElement.classList.remove("error");
+
+    try {
+        const formData = new FormData(form);
+
+        const response = await fetch("/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams(formData).toString()
+        });
+
+        if (!response.ok) {
+            throw new Error("Submission failed");
+        }
+
+        messageElement.textContent =
+            "Thank you! Your enquiry has been submitted successfully. Our team will contact you soon.";
+
+        form.reset();
+
+    } catch (error) {
+        messageElement.textContent =
+            "Something went wrong. Please try again later.";
+
+        messageElement.classList.add("error");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+    }
+}
+
+
+// Custom itinerary form
+$("#customForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    submitNetlifyForm(
+        this,
+        $("#customMessage")
+    );
+});
+
+
+// Quick enquiry form
+$("#quickForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    submitNetlifyForm(
+        this,
+        $("#quickMessage")
+    );
+});
 
 // Multi-layer parallax: subtle mouse movement on desktop.
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
