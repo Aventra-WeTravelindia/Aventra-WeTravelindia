@@ -63,12 +63,18 @@
     <ul><li>Private vehicle options for couples, families and groups</li><li>Pickup, drop and outstation journeys</li><li>Custom route and trip duration</li></ul>
     <a href="#enquiry" class="button button-dark" data-enquiry-type="Car rental">Find your ride ↗</a>
   </div>
-  <div class="rental-visual" data-depth="0.035"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1300&q=90" alt="Car on a scenic road" loading="lazy"><div class="rental-float glass"><span>⌖</span><div><b>Your route, your pace.</b><small>Private travel, made simple.</small></div></div></div>
+  <div class="rental-visual" data-depth="0.035"><img src="download (12).jpg" alt="Car on a scenic road" loading="lazy"><div class="rental-float glass"><span>⌖</span><div><b>Your route, your pace.</b><small>Private travel, made simple.</small></div></div></div>
 </section>
 
 <section class="custom section-pad" id="custom">
   <div class="custom-heading"><div class="eyebrow">MADE FOR YOUR KIND OF ADVENTURE</div><h2>Your dates.<br>Your people.<br><em>Your journey.</em></h2><p>Share the little details. We'll help turn them into a trip worth looking forward to.</p><div class="steps"><span><b>01</b> Tell us what you love</span><span><b>02</b> We shape your route</span><span><b>03</b> You get ready to go</span></div></div>
-  <form class="trip-form" id="customForm"><div class="form-head"><span>LET'S START PLANNING</span><span>YOUR JOURNEY / 01</span></div><h3>Tell us about your trip.</h3>
+  <form
+    class="trip-form"
+    id="customForm"
+    name="custom-itinerary"
+    method="POST"
+    data-netlify="true"
+><input type="hidden" name="form-name" value="custom-itinerary"><div class="form-head"><span>LET'S START PLANNING</span><span>YOUR JOURNEY / 01</span></div><h3>Tell us about your trip.</h3>
     <div class="form-grid">
       <label>Your name<input name="name" required placeholder="Full name"></label>
       <label>Mobile number<input name="phone" required inputmode="tel" placeholder="+91 98765 43210"></label>
@@ -83,8 +89,14 @@
 </section>
 
 <section class="contact section-pad" id="enquiry"><div class="contact-backdrop"></div><div class="contact-copy"><div class="eyebrow">THE FIRST STEP IS A HELLO</div><h2>Let's make<br><em>some memories.</em></h2><p>Have a destination in mind, need a car, or want a little help deciding? Tell us what you're dreaming of.</p><a id="whatsappLink" href="https://wa.me/91XXXXXXXXXX" class="whatsapp" target="_blank" rel="noopener">Chat with Aventra on WhatsApp ↗</a></div>
-<form class="quick-form glass" id="quickForm"><div class="form-head"><span>QUICK ENQUIRY</span><span>WE'RE LISTENING</span></div><label>Your name<input name="name" required placeholder="Your name"></label><label>Mobile number<input name="phone" required inputmode="tel" placeholder="Your contact number"></label><label>I'm interested in<select name="type" id="enquiryType" required><option value="">Choose an enquiry</option><option>Tour package</option><option>Car rental</option><option>Hotel booking</option><option>Train ticket assistance</option><option>Custom itinerary</option></select></label><label>Package / destination<input name="package" placeholder="e.g. Dooars / Sikkim"></label><button class="button button-green submit" type="submit">Request a callback ↗</button><p class="form-message" id="quickMessage" role="status"></p></form></section>
+<form
+    class="quick-form glass"
+    id="quickForm"
+    name="callback-enquiry"
+    method="POST"
+    data-netlify="true"
+><input type="hidden" name="form-name" value="callback-enquiry"><div class="form-head"><span>QUICK ENQUIRY</span><span>WE'RE LISTENING</span></div><label>Your name<input name="name" required placeholder="Your name"></label><label>Mobile number<input name="phone" required inputmode="tel" placeholder="Your contact number"></label><label>I'm interested in<select name="type" id="enquiryType" required><option value="">Choose an enquiry</option><option>Tour package</option><option>Car rental</option><option>Hotel booking</option><option>Train ticket assistance</option><option>Custom itinerary</option></select></label><label>Package / destination<input name="package" placeholder="e.g. Dooars / Sikkim"></label><button class="button button-green submit" type="submit">Request a callback ↗</button><p class="form-message" id="quickMessage" role="status"></p></form></section>
 </main>
-<footer><a class="brand" href="#home"><span class="brand-icon">✦</span><span><b>AVENTRA</b><small>WETRAVELINDIA</small></span></a><p>Find your wild. Discover your way.</p><a href="#home">BACK TO TOP ↑</a><small>© <span id="year"></span> Aventra – WeTravelIndia. All rights reserved.</small></footer>
+<footer><a href="terms.html">Terms & Conditions</a><a class="brand" href="#home"><span class="brand-icon">✦</span><span><b>AVENTRA</b><small>WETRAVELINDIA</small></span></a><p>Find your wild. Discover your way.</p><a href="#home">BACK TO TOP ↑</a><small>© <span id="year"></span> Aventra – WeTravelIndia. All rights reserved.</small></footer>
 <script src="packages.js"></script><script src="script.js"></script>
 </body></html>
