@@ -32,7 +32,7 @@ window.AVENTRA_PACKAGES = [
     duration: "5 Nights · 6 Days",
     price: "Custom quote",
     description: "A thoughtfully planned journey through mountain towns, monasteries and alpine landscapes.",
-    image: "https://images.unsplash.com/photo-1605649487212-47bdab064df4?auto=format&fit=crop&w=1100&q=85",
+    image: "A Dreamy Turquoise Lake Among Snowy Mountains 🏔️💙.jpg",
     tag: "Made to explore"
   },
   {
